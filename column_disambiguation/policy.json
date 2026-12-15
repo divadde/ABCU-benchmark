@@ -1,0 +1,87 @@
+{
+  "version": 5,
+  "selection": {
+    "thresholds_by_category": {
+      "abbreviation": 0.25,
+      "opaque_code": 0.2,
+      "generic_ambiguous": 0.18
+    },
+    "extra_abbreviations": [],
+    "extra_generic_terms": [],
+    "min_description_chars": 25,
+    "excluded_columns": [
+      "_fivetran*",
+      "_airbyte*"
+    ],
+    "exclude_long_format_generic": true,
+    "long_format_markers": [
+      "variable",
+      "metric",
+      "measure",
+      "indicator",
+      "attribute",
+      "parameter",
+      "kpi",
+      "statistic",
+      "series"
+    ],
+    "long_format_suffixes": [
+      "",
+      "_name",
+      "_code",
+      "_id",
+      "_group",
+      "_key",
+      "_label",
+      "_description",
+      "_type"
+    ]
+  },
+  "sampling": {
+    "target": 500,
+    "seed": 13,
+    "category_proportions": {
+      "abbreviation": 0.6,
+      "generic_ambiguous": 0.4
+    },
+    "caps": {
+      "per_repo_frac": 0.12,
+      "per_column_name_frac": 0.02
+    },
+    "soft_targets": {
+      "route_b_frac": 0.3,
+      "rows_frac": 0.5
+    },
+    "unfilled_quota": "report"
+  },
+  "ground_truth": {
+    "max_name_tokens": 4,
+    "aliases": {
+      "max": 8
+    }
+  },
+  "leak_rules": {
+    "never_in_context": [
+      "description",
+      "comment",
+      "gt",
+      "explanation"
+    ],
+    "ngram_leak_min_run": 6
+  },
+  "contamination": {
+    "policy": "separate",
+    "schema_probe_maps_to": "suspect"
+  },
+  "schema_context": {
+    "max_sibling_columns": null
+  },
+  "privacy": {
+    "sample_rows": {
+      "max_rows_snowflake": 20,
+      "sampling_mode": "first",
+      "max_cols": 18,
+      "max_cell_chars": 40
+    }
+  }
+}

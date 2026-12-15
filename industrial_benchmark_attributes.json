@@ -1,0 +1,1182 @@
+[
+  {
+    "dataset_name": "FINANCIAL_CFPB_COMPLAINT",
+    "dataset_description": "Daily-updated consumer complaints about financial products and services, including company responses and complaint details, dating back to December 2011, from the CFPB. The Consumer Financial Protection Bureau (CFPB) publishes the Consumer Complaints Database that provides complaint information for companies by product category, receipt, and company response timeliness by consumer's zip code and state. It serves as a valuable tool for understanding consumer challenges in the financial marketplace and for monitoring how financial institutions address these issues. The data is updated daily and dates back to Dec 1, 2011. Provides a wide format overview of each complaint submitted to the CFPB. The table provides information on each complaint, including the product, issue, associated company, complaint narrative, public response from the company, and complaint submission details.",
+    "labels": [
+      [
+        "COMPLAINT_ID",
+        "Entity or Attribute Meaning",
+        "COMPLAINT_ID identifies an individual complaint in the CFPB extract. Each of the 50,000 records has a distinct identifier, so the ID can serve as the key for a complaint record."
+      ],
+      [
+        "ID_STATE",
+        "Value Representation",
+        "ID_STATE encodes the state as the prefix 'geoId/' followed by two digits, a format consistent with state FIPS codes. This pattern occurs in 99.4% of complaint records."
+      ],
+      [
+        "ID_STATE",
+        "Relational Context",
+        "ID_STATE maps each standard STATE abbreviation to a single geographic identifier. The field is empty for military postal abbreviations such as 'AA', 'AE' and 'AP' and for some territories, even when STATE is present."
+      ],
+      [
+        "ID_ZIP",
+        "Value Representation",
+        "ID_ZIP is a geographic identifier consisting of 'zip/' followed by five digits. This format occurs in 91.6% of records and preserves any leading zeros in the ZIP code."
+      ],
+      [
+        "ID_ZIP",
+        "Aggregation and Derivation",
+        "ID_ZIP derives from ZIP_CODE by adding the prefix 'zip/'. In 91.6% of records, concatenating that prefix and the recorded ZIP_CODE reproduces the identifier exactly."
+      ],
+      [
+        "DATE_RECEIVED",
+        "Temporal Scope",
+        "DATE_RECEIVED records the day the CFPB received the complaint. It marks the start of the complaint process and provides the reference date for later events such as referral to the company."
+      ],
+      [
+        "DATE_SENT_TO_COMPANY",
+        "Relational Context",
+        "DATE_SENT_TO_COMPANY records when the CFPB forwarded the complaint to the company. In 99.8% of cases, the referral occurred on or after DATE_RECEIVED, so a same-day referral is possible."
+      ],
+      [
+        "TIMELY_RESPONSE",
+        "Value Semantics",
+        "TIMELY_RESPONSE indicates whether the company responded within the required time. 'True' means the response met the deadline and 'False' means it did not."
+      ],
+      [
+        "CONSUMER_COMPLAINT_NARRATIVE",
+        "Value Semantics",
+        "CONSUMER_COMPLAINT_NARRATIVE contains the consumer's account of the issue. In 66% of nonempty narratives, the mask 'XXXX' replaces identifying details in the text."
+      ],
+      [
+        "SUBMITTED_VIA",
+        "Value Semantics",
+        "SUBMITTED_VIA identifies the channel through which the consumer filed the complaint. 'Web' accounts for 94.4% of submissions, while the separate category 'Web Referral' occurs in only six records."
+      ],
+      [
+        "TAGS",
+        "Entity or Attribute Meaning",
+        "TAGS identifies groups to which a complaint relates, such as 'Servicemember' or 'Older American'. The field is empty in 94.2% of records, so a missing tag alone gives no information about group membership."
+      ],
+      [
+        "CONSUMER_DISPUTED",
+        "Value Semantics",
+        "CONSUMER_DISPUTED records whether the consumer disputed the company's response. 'Yes' and 'No' give explicit answers. The most common entry, 'N/A', gives no dispute outcome and should be kept separate from 'No'."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "BUREAU_OF_LABOR_STATISTICS_EMPLOYMENT_ATTRIBUTES",
+    "dataset_description": "Employment, job openings, labor turnover, and wages tracked across US regions in the LAUS, JOLTS, and SAE reports from the BLS. The US Bureau of Labor Statistics (BLS) produces granular employment reports: Local Area Unemployment Statistics (LAUS) provides monthly and annual employment, unemployment, and labor force data for states and localities; Job Openings and Labor Turnover Survey (JOLTS) covers labor demand and turnover rates, including data on job openings, hires, and separations; and State and Metro Employment (SAE) delivers employment and wage data across various industries at state and metropolitan levels. Provides a wide format breakdown of variables included in the bureau_of_labor_statistics_employment_timeseries table. The BLS report is provided for reference. Additionally, variables are defined by seasonal adjustment, related industry, and size of the establishment referenced.",
+    "labels": [
+      [
+        "VARIABLE",
+        "Entity or Attribute Meaning",
+        "VARIABLE identifies the definition of a labor market time series. Each of the 2,303 records has a distinct value, so this field can link a series definition to its observations."
+      ],
+      [
+        "VARIABLE",
+        "Value Representation",
+        "VARIABLE is the machine-readable form of VARIABLE_NAME. Replacing every space in the descriptive name with an underscore reproduces the identifier in every row."
+      ],
+      [
+        "VARIABLE_NAME",
+        "Aggregation and Derivation",
+        "VARIABLE_NAME describes the series by combining its REPORT, MEASURE, INDUSTRY, ESTABLISHMENT_SIZE, SEASONALLY_ADJUSTED status, FREQUENCY and UNIT. These components distinguish series that measure the same quantity for different populations or reporting periods."
+      ],
+      [
+        "SEASONALLY_ADJUSTED",
+        "Value Semantics",
+        "SEASONALLY_ADJUSTED indicates whether the series accounts for recurring seasonal patterns. In every row, 'True' corresponds to 'Seasonally adjusted' in VARIABLE_NAME and 'False' corresponds to 'Not seasonally adjusted'."
+      ],
+      [
+        "ESTABLISHMENT_SIZE",
+        "Relational Context",
+        "ESTABLISHMENT_SIZE gives the size category of the establishments covered by a series. All 1,153 records with REPORT set to 'JOLTS' have a value. The other report types leave the field empty."
+      ],
+      [
+        "FREQUENCY",
+        "Temporal Scope",
+        "FREQUENCY specifies how often the series reports an observation. 'Monthly' series account for 61.5% of the definitions and 'Annual' series account for the remaining 38.5%."
+      ],
+      [
+        "UNIT",
+        "Value Representation",
+        "UNIT tells readers how to interpret the numerical observations in the associated series. Values include 'Employees', 'Percent', 'Level', 'USD' and 'Diffusion Index', which distinguish counts, rates, amounts and index values."
+      ],
+      [
+        "INDUSTRY",
+        "Entity or Attribute Meaning",
+        "INDUSTRY identifies the sector or subsector covered by the labor market measure. A series for 'Total private' spans a broader group of establishments than one for 'Construction'."
+      ],
+      [
+        "REPORT",
+        "Entity or Attribute Meaning",
+        "REPORT names the program or survey that supplies the series, such as 'JOLTS' or 'State and Metro Employment'. The program also determines which additional dimensions, including ESTABLISHMENT_SIZE, apply to the series."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "US_DEPARTMENT_OF_TRANSPORTATION_TIMESERIES_PIT",
+    "dataset_description": "Tracks history of the us_department_of_transportation_timeseries table with start and end timestamps to indicate row validity periods. Current rows have a NULL end timestamp. Updated and deleted rows are time-stamped, including deletion time, in Eastern Time with UTC offset.",
+    "labels": [
+      [
+        "FLIGHT_TYPE_ID",
+        "Value Representation",
+        "FLIGHT_TYPE_ID identifies a flight category using 32 lowercase hexadecimal characters matching '^[a-f0-9]{32}$'. The 300,000 records contain 87,507 distinct values, so the same identifier can occur on several observations."
+      ],
+      [
+        "ORIGIN_AIRPORT_ID",
+        "Value Representation",
+        "ORIGIN_AIRPORT_ID combines a numeric prefix and an airport code. In 99.6% of records it contains five digits and three uppercase letters, as in '32211LAS'. About 0.15% have a four-digit prefix and 0.25% have other variations, including suffixes such as 'T4X'."
+      ],
+      [
+        "DATE",
+        "Temporal Scope",
+        "DATE marks the end of the month covered by the transportation measure. All sampled dates fall on the last calendar day of a month, including '2012-02-29' and '2023-04-30'."
+      ],
+      [
+        "VARIABLE",
+        "Entity or Attribute Meaning",
+        "VARIABLE names the quantity recorded in VALUE, such as 'DEPARTURES_PERFORMED' or 'AVAILABLE_CAPACITY_PAYLOAD_POUNDS'. It distinguishes different measurements for the same flight category and reporting period."
+      ],
+      [
+        "VALUE",
+        "Value Representation",
+        "VALUE holds the measurement as a floating-point number. The smallest observed value is 0.0, and the precision of the measurement varies with the unit recorded in UNIT."
+      ],
+      [
+        "UNIT",
+        "Relational Context",
+        "UNIT gives the measurement scale associated with VARIABLE. Each variable has one unit in the sample, with 'Count' for 'DEPARTURES_PERFORMED', 'Miles' for 'DISTANCE' and 'Minutes' for 'AIRBORNE_IN_MINUTES'."
+      ],
+      [
+        "SERVICE_CLASS",
+        "Value Semantics",
+        "SERVICE_CLASS describes both the type of traffic and the scheduling of a flight service. For example, 'Non-Scheduled Civilian Passenger Service' and 'Scheduled All Cargo Service' differ in both respects."
+      ],
+      [
+        "_EFFECTIVE_START_TIMESTAMP",
+        "Temporal Scope",
+        "_EFFECTIVE_START_TIMESTAMP marks the beginning of the validity period for this version of a record. The ISO 8601 timestamp includes a time zone offset and can differ from the reporting month recorded in DATE."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "FDIC_BRANCH_LOCATIONS_INDEX",
+    "dataset_description": "Index of each FDIC banking institutions' branches. The Federal Deposit Insurance Corporation (FDIC) is an independent agency of the US government that insures deposits at banks and thrift institutions, up to an insured limit, and promotes the safety and soundness of these financial institutions by identifying, monitoring, and addressing risks. They monitor financial institutions at 3 levels: (1) holding company, (2) institution, and (3) branch. On an annual basis, they conduct the Summary of Deposits survey that gathers data on the deposits held at each FDIC-insured banks' branches (if the bank has at least one branch). Provides a wide format overview of each banking institutions' branches by FDIC_BRANCH_ID. The table includes an ID and name for each branch and its associated institution and holding company. It also includes branch-specific location information as well as institution-level regulatory and insurance data.",
+    "labels": [
+      [
+        "FDIC_BRANCH_ID",
+        "Entity or Attribute Meaning",
+        "FDIC_BRANCH_ID identifies a particular branch location. It is unique across branch records, so branches of the same institution have distinct branch identifiers even when they share an institution identifier."
+      ],
+      [
+        "FDIC_INSTITUTION_ID",
+        "Relational Context",
+        "FDIC_INSTITUTION_ID links each branch to its parent institution and maps one-to-one to FDIC_INSTITUTION_CERTIFICATE_NUMBER. Cross-agency matching requires care because about 2.4% of institution IDs correspond to more than one Federal Reserve RSSD identifier."
+      ],
+      [
+        "GEO_ID_STATE",
+        "Value Representation",
+        "GEO_ID_STATE represents the branch's state with 'geoId/' followed by two digits, consistent with a state FIPS code. This pattern occurs in 98.9% of records."
+      ],
+      [
+        "GEO_ID_ZIP",
+        "Value Representation",
+        "GEO_ID_ZIP represents the branch's postal area with 'zip/' followed by a five-digit ZIP code. The pattern occurs in 99.0% of records."
+      ],
+      [
+        "MAIN_OFFICE_FLAG",
+        "Value Semantics",
+        "MAIN_OFFICE_FLAG identifies the institution's headquarters among its locations. The integer 1 marks the main office and 0 marks another branch."
+      ],
+      [
+        "ESTABLISHED_DATE",
+        "Temporal Scope",
+        "ESTABLISHED_DATE records when the branch began operations. In 98.4% of comparisons it falls on or before ACQUIRED_DATE, the date the current institution acquired the branch."
+      ],
+      [
+        "BRANCH_TYPE",
+        "Value Semantics",
+        "BRANCH_TYPE describes the services and facilities available at a location. 'Full Service - Brick And Mortar' accounts for 92.1% of branches and all full-service types together account for 95.3%. The remaining 4.7% provide limited services, such as drive-through or mobile banking."
+      ],
+      [
+        "LATITUDE",
+        "Value Representation",
+        "LATITUDE gives the branch's north-south position in decimal degrees. The observed range extends from about 5.3 to 158.2. Two values exceed the maximum latitude of 90 degrees and require review before mapping."
+      ],
+      [
+        "LONGITUDE",
+        "Value Representation",
+        "LONGITUDE gives the branch's east-west position in decimal degrees. The observed range from -166.2 to 163.0 includes locations on both sides of the prime meridian, consistent with coverage of US territories in the Pacific."
+      ],
+      [
+        "INSTITUTION_PRIMARY_REGULATORY_AGENCY",
+        "Entity or Attribute Meaning",
+        "INSTITUTION_PRIMARY_REGULATORY_AGENCY identifies the federal agency responsible for supervising the institution. Codes include 'OCC', 'FDIC' and 'FED'. Only three records carry the code 'OTS' for the Office of Thrift Supervision."
+      ],
+      [
+        "HOLDING_COMPANY_NAME",
+        "Relational Context",
+        "HOLDING_COMPANY_NAME identifies the parent corporation associated with the institution that operates the branch. About 7.9% of records have no holding company name, so the ownership relationship cannot be established from this field alone in those rows."
+      ],
+      [
+        "INSTITUTION_PRIMARY_ASSET_SPECIALIZATION",
+        "Value Semantics",
+        "INSTITUTION_PRIMARY_ASSET_SPECIALIZATION describes the bank's main line of business in terms of its assets. Categories such as 'Mortgage Lending', 'Agricultural' and 'Commercial Lending' describe the institution as a whole."
+      ],
+      [
+        "FDIC_CLASSIFICATION_CODE",
+        "Value Representation",
+        "FDIC_CLASSIFICATION_CODE describes the institution's charter, Federal Reserve membership and supervision in text. For example, one category identifies a commercial bank with a national charter and Federal Reserve membership."
+      ],
+      [
+        "INSTITUTION_NAME",
+        "Relational Context",
+        "INSTITUTION_NAME gives the legal name of the institution operating the branch. Each of the 4,345 FDIC_INSTITUTION_ID values maps to one name, but 207 names, including 'First State Bank', correspond to multiple IDs. The name alone cannot identify the institution."
+      ],
+      [
+        "ACQUIRED_DATE",
+        "Temporal Scope",
+        "ACQUIRED_DATE records when the current institution took over the branch. Most rows have no acquisition date, since the field applies to transfers of ownership."
+      ],
+      [
+        "FDIC_INSTITUTION_CERTIFICATE_NUMBER",
+        "Entity or Attribute Meaning",
+        "FDIC_INSTITUTION_CERTIFICATE_NUMBER is the certificate number assigned by the FDIC to the institution. It maps one-to-one to FDIC_INSTITUTION_ID and can therefore identify the same bank across multiple branch records."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "FEMA_DISASTER_DECLARATION_AREAS_INDEX",
+    "dataset_description": "Federally-declared disasters and their associated geographies (state and county), authorized programs, and recorded timelines, as recorded by FEMA. The Federal Emergency Management Agency (FEMA) provides extensive data on emergency management in the United States. This data encompasses disaster declarations, declared recovery programs, and the National Flood Insurance Program (NFIP) policies and claims. The disaster declaration process involves a collaboration between FEMA and the federal government, where state or tribal governments formally request federal assistance through FEMA after a significant disaster overwhelms their capabilities. Upon receiving the request, FEMA evaluates the situation and advises the President, who then decides whether to declare a federal disaster, enabling the allocation of federal funds and resources to assist in recovery efforts. Provides a wide format breakdown of federally-declared disasters and associated geographies. This includes details on the disaster and authorized programs.",
+    "labels": [
+      [
+        "DISASTER_DECLARATION_RECORD_ID",
+        "Entity or Attribute Meaning",
+        "DISASTER_DECLARATION_RECORD_ID identifies a single declaration for a specific area. Each record has a distinct version 4 UUID with 32 hexadecimal digits separated into groups by hyphens."
+      ],
+      [
+        "DISASTER_ID",
+        "Relational Context",
+        "DISASTER_ID links each affected area to the corresponding event in the disaster table. The same identifier recurs when one disaster affects multiple areas, so it groups records by event."
+      ],
+      [
+        "STATE_GEO_ID",
+        "Value Representation",
+        "STATE_GEO_ID represents the state covered by a declaration. In 99.6% of records it consists of the prefix 'geoId/' followed by a two-digit state FIPS code."
+      ],
+      [
+        "COUNTY_GEO_ID",
+        "Aggregation and Derivation",
+        "COUNTY_GEO_ID embeds the state code in the first two digits of its five-digit county code. This relationship holds in 97.2% of records, as in 'geoId/20083' for a county in the state identified by 'geoId/20'."
+      ],
+      [
+        "DECLARED_PROGRAMS_DETAILED",
+        "Value Representation",
+        "DECLARED_PROGRAMS_DETAILED stores the assistance programs for an area as a JSON array, allowing a single declaration to include both 'Public Assistance' and 'Debris Removal'. Valid JSON lists occur in 80.5% of rows."
+      ],
+      [
+        "TRIBAL_REQUEST",
+        "Value Semantics",
+        "TRIBAL_REQUEST indicates whether a tribal government initiated the request for the declaration. 'True' identifies a tribal request and 'False' indicates another origin."
+      ],
+      [
+        "DESIGNATED_DATE",
+        "Temporal Scope",
+        "DESIGNATED_DATE marks the day the area received its official designation under the declaration. In more than 99.9% of closed cases, the designation date falls on or before CLOSEOUT_DATE."
+      ],
+      [
+        "FEMA_DESIGNATED_AREA",
+        "Value Semantics",
+        "FEMA_DESIGNATED_AREA names the administrative area covered by a declaration. The label includes '(County)' in 87.3% of records, but it can also identify a parish, municipio, township, borough, Indian reservation or Alaska Native Village (ANV)."
+      ],
+      [
+        "FEMA_PLACE_CODE",
+        "Value Representation",
+        "FEMA_PLACE_CODE is the integer FEMA uses to identify a location in its own system. Every sampled value is numeric, unlike the geographic identifiers that combine a 'geoId/' prefix with a FIPS code."
+      ],
+      [
+        "CLOSEOUT_DATE",
+        "Temporal Scope",
+        "CLOSEOUT_DATE marks the administrative end of assistance for the designated area. About 41.2% of rows have no recorded closeout. Where present, the date usually follows DESIGNATED_DATE, although the two dates can coincide."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "OPENCELLID__OPEN_DATABASE_OF_CELL_TOWERS",
+    "dataset_description": "OpenCellID is the world's largest open community project that collects GPS positions of cell towers, used for geolocation services. This extract contains cell tower metadata including radio technology, location, and identification codes.",
+    "labels": [
+      [
+        "UPDATED",
+        "Relational Context",
+        "UPDATED records the last change to the cell record in seconds since the Unix epoch (UTC). Every value is at least as large as CREATED, with equal timestamps indicating no later change at the recorded precision."
+      ],
+      [
+        "AVERAGESIGNAL",
+        "Value Semantics",
+        "AVERAGESIGNAL would ordinarily describe the average signal strength for a cell. Every record in this extract contains 0, so the field provides no variation from which to compare signal strength across cells."
+      ],
+      [
+        "RADIO",
+        "Value Semantics",
+        "RADIO identifies the cellular technology used by the cell. The extract contains LTE (4G, 64.4%), GSM (2G, 23.2%), UMTS (3G, 9.5%) and NR (5G, 2.8%)."
+      ],
+      [
+        "CHANGEABLE",
+        "Value Semantics",
+        "CHANGEABLE is a binary flag indicating whether the cell's recorded position can change. Every record in this extract carries the value 1, so the flag does not distinguish cells within the sample."
+      ],
+      [
+        "UNIT",
+        "Value Representation",
+        "UNIT stores an integer code associated with the cell's radio technology. Of 514 distinct values, -1 and 0 are the most common, accounting for 58.3% and 38.4% of records respectively. These frequent values may serve as placeholders."
+      ],
+      [
+        "MCC",
+        "Entity or Attribute Meaning",
+        "MCC is the Mobile Country Code defined by ITU-T E.212. It identifies the national jurisdiction associated with the mobile network, with observed values ranging from 202 to 748."
+      ],
+      [
+        "LON",
+        "Value Semantics",
+        "LON gives the cell's longitude in decimal degrees, with negative values west of the prime meridian and positive values east. The observed range is -159.73 to 176.92, and no record has both latitude and longitude equal to 0."
+      ],
+      [
+        "SAMPLES",
+        "Aggregation and Derivation",
+        "SAMPLES counts the observations that contributed to the cell record. Counts range from 1 to 201, so every cell has at least one reported observation and some have been observed repeatedly."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "SEC_FINANCIAL_ANALYTICS_KIT",
+    "dataset_description": "Financial analytics dataset derived from US Securities and Exchange Commission (SEC) filings (Forms 10-K, 10-Q). Contains fundamental accounting metrics, calculated financial ratios, and entity metadata for publicly traded companies, anchored to fiscal reporting periods.",
+    "labels": [
+      [
+        "GROSS_PROFIT",
+        "Aggregation and Derivation",
+        "GROSS_PROFIT is the amount left after deducting COST_OF_SALES from NET_SALES. The difference equals the reported gross profit in all 10,930 records."
+      ],
+      [
+        "NET_WORKING_CAPITAL",
+        "Aggregation and Derivation",
+        "NET_WORKING_CAPITAL measures the excess of current assets over current liabilities. Subtracting TOTAL_CURRENT_LIABILITIES from TOTAL_CURRENT_ASSETS reproduces the reported value in 99.97% of records, with small differences in the remainder."
+      ],
+      [
+        "CURRENT_RATIO",
+        "Aggregation and Derivation",
+        "CURRENT_RATIO measures the current assets available per unit of current liabilities. Where TOTAL_CURRENT_LIABILITIES is nonzero, dividing TOTAL_CURRENT_ASSETS by that amount gives the reported ratio to two decimal places."
+      ],
+      [
+        "DEBT_RATIO",
+        "Aggregation and Derivation",
+        "DEBT_RATIO expresses total liabilities as a share of total assets. Where TOTAL_ASSETS is nonzero, dividing TOTAL_LIABILITIES by TOTAL_ASSETS gives the reported ratio to two decimal places."
+      ],
+      [
+        "STOCK_PRICE_DATE",
+        "Temporal Scope",
+        "STOCK_PRICE_DATE gives the reference date for the stock price. All rows use '29-Dec-2025', so the price refers to a common snapshot even when the underlying financial reports cover different fiscal years."
+      ],
+      [
+        "FY",
+        "Temporal Scope",
+        "FY identifies the fiscal year of the report as an integer. The extract covers 2021 through 2023, with 60 additional rows coded as 0. Those zeros do not identify a calendar year."
+      ],
+      [
+        "FP",
+        "Value Semantics",
+        "FP identifies the period covered by a filing. 'FY' denotes the annual report (Form 10-K), while 'Q1', 'Q2' and 'Q3' identify the first three quarterly reports (Form 10-Q)."
+      ],
+      [
+        "SIC",
+        "Entity or Attribute Meaning",
+        "SIC classifies the reporting entity's industry at the time of filing. Most Standard Industrial Classification codes have four digits and 0.3% have three. The code can vary across filings for the same entity."
+      ],
+      [
+        "STATE",
+        "Entity or Attribute Meaning",
+        "STATE records the two-letter US state abbreviation associated with the historical filing. A company that has since moved may therefore have a different current headquarters address."
+      ],
+      [
+        "CIK",
+        "Entity or Attribute Meaning",
+        "CIK is the Central Index Key assigned by the SEC to a reporting entity. The extract stores four to seven digits per identifier. A CIK can correspond to as many as five SYMBOL values, for example when an issuer has multiple share classes."
+      ],
+      [
+        "FREE_CASH_FLOW",
+        "Value Semantics",
+        "FREE_CASH_FLOW records the company's reported free cash flow. Exactly zero appears in 41.4% of rows, and the column alone cannot distinguish a true zero from rounding or a reporting convention."
+      ],
+      [
+        "SYMBOL",
+        "Relational Context",
+        "SYMBOL is the stock ticker associated with the filing. A ticker can recur across reports or change over time, and multiple tickers can share a CIK, so the CIK helps resolve the issuer."
+      ],
+      [
+        "NET_SALES",
+        "Value Semantics",
+        "NET_SALES records revenue after adjustments such as returns. Negative amounts occur in 0.27% of rows and may reflect adjustments, while the 5.9% of rows with zero sales may include companies that have yet to earn revenue."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "EIA_ENERGY_ATTRIBUTES",
+    "dataset_description": "Natural gas, electricity, coal, and petroleum sales, production, consumption, and import/export statistics, provided by the Energy Information Administration (EIA). The Energy Information Administration (EIA) is part of the U.S. Department of Energy and serves as a primary source of data on energy production, consumption, and related topics. Provides a wide format breakdown of variables included in the eia_energy_timeseries table.",
+    "labels": [
+      [
+        "DATASET_NAME",
+        "Value Representation",
+        "DATASET_NAME stores a JSON array of EIA dataset identifiers. The first identifier contains between one and six hyphen-separated segments. Five segments are most common (78% of rows), followed by three (19%)."
+      ],
+      [
+        "FREQUENCY",
+        "Temporal Scope",
+        "FREQUENCY specifies the reporting interval of the energy series. 'Hourly', 'Daily', 'Weekly', 'Monthly', 'Quarterly' and 'Annual' distinguish series that may otherwise refer to the same measure and geography."
+      ],
+      [
+        "ENERGY_TYPE",
+        "Entity or Attribute Meaning",
+        "ENERGY_TYPE identifies the energy source covered by the series. Electricity accounts for 74.7% of definitions, followed by petroleum (18.5%), coal (5.7%) and natural gas (1.2%)."
+      ],
+      [
+        "UNIT",
+        "Value Semantics",
+        "UNIT gives the scale for the quantity named in MEASURE. The 41 units include physical quantities such as 'Million MMBtu', ratios and costs in USD, so two measurements with similar names may use different scales."
+      ],
+      [
+        "GEO_ID",
+        "Entity or Attribute Meaning",
+        "GEO_ID identifies the area to which the measure applies. Six prefixes distinguish geographic levels and operational regions. The most common are 'geoId' (57.7% of all rows) and 'censusDivision' (14.2%), followed by 'country', 'padDistrict', 'censusSubdivision' and 'ngRegion'."
+      ],
+      [
+        "SECTOR",
+        "Entity or Attribute Meaning",
+        "SECTOR identifies the part of the economy or industry covered by the series, from broad groups such as 'Electric Power' to narrower ones such as 'Industrial CHP'. A sector is absent in 25.7% of records."
+      ],
+      [
+        "REPORT",
+        "Value Semantics",
+        "REPORT names the EIA survey or publication behind the series. Nine sources appear in the extract, with 'EIA Electric Power Operational Data' accounting for 73.6% of records. Some entries use a form number such as 'EIA Form 930'."
+      ],
+      [
+        "EIA_VARIABLE_ID",
+        "Relational Context",
+        "EIA_VARIABLE_ID identifies a variable within an EIA program. It appears in 0.68% of records, where EIA_SERIES_ID is absent. Each populated ID corresponds to a single combination of MEASURE and UNIT."
+      ],
+      [
+        "EXPORTER_GEO_ID",
+        "Entity or Attribute Meaning",
+        "EXPORTER_GEO_ID identifies the origin of an energy trade flow. The most frequent prefix is 'country'. Other prefixes include 'padDistrict', 'countryGroup', 'disputedTerritory' and 'geoId'. No observed flow has the same origin and destination."
+      ],
+      [
+        "VARIABLE",
+        "Entity or Attribute Meaning",
+        "VARIABLE names the energy series and determines its MEASURE and UNIT. A repeated variable name therefore denotes the same quantity and measurement scale wherever it occurs in the extract."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "COVID19_EPIDEMIOLOGICAL_DATA",
+    "dataset_description": "This comprehensive dataset collates global epidemiological data on COVID-19 incidence and mortality, sourced from public health authorities starting from the 2019 outbreak. It includes critical variables such as vaccination rates, public health measures, testing statistics, and healthcare resource availability to track the pandemic's progression. By serving as a central source of truth, this data empowers organizations and individuals to optimize contingency planning and make informed decisions during the global health emergency.",
+    "labels": [
+      [
+        "DIFFERENCE",
+        "Aggregation and Derivation",
+        "DIFFERENCE gives the change in CASES since the previous observation for the same location and CASE_TYPE. All 997,856 populated differences with a preceding count match that subtraction. In the 102 series with a difference recorded on the first day, it equals the first count, consistent with a starting value of zero."
+      ],
+      [
+        "CASE_TYPE",
+        "Value Semantics",
+        "CASE_TYPE specifies what CASES counts for a location and date. The four values are 'Confirmed', 'Deaths', 'Recovered' and 'Active', so a change in CASES has to be interpreted within the corresponding category."
+      ],
+      [
+        "LAST_REPORTED_FLAG",
+        "Value Semantics",
+        "LAST_REPORTED_FLAG marks the latest observation for a location and case type. About 32% of series have a 'True' flag. Where it appears, it identifies a single record whose DATE is the maximum for that series."
+      ],
+      [
+        "ISO3166_1",
+        "Value Representation",
+        "ISO3166_1 identifies the country or region with a two-letter uppercase ISO 3166-1 alpha-2 code. It is populated in 99.7% of records and provides a compact counterpart to COUNTRY_REGION."
+      ],
+      [
+        "ISO3166_2",
+        "Value Representation",
+        "ISO3166_2 encodes the subdivision within a country and is missing in 82.3% of records. Of the populated values, 52.6% include a country prefix, as in 'US-AZ'. The remaining 47.4% are bare subdivision codes with two characters (37.0%) or three (10.4%)."
+      ],
+      [
+        "CASES",
+        "Entity or Attribute Meaning",
+        "CASES gives the count reported for a location, date and case type. It represents a cumulative total for categories such as confirmed cases and a current count for active cases. In 5.4% of records, DIFFERENCE is negative."
+      ],
+      [
+        "DATE",
+        "Temporal Scope",
+        "DATE is the calendar day to which CASES and DIFFERENCE refer. It uses the ISO 8601 date format YYYY-MM-DD and locates the observation within the daily series for that location and case type."
+      ],
+      [
+        "LAST_UPDATED_DATE",
+        "Temporal Scope",
+        "LAST_UPDATED_DATE records a single timestamp, '2023-03-23 15:02:04.173620', across all rows. It identifies the dataset snapshot, while DATE identifies the day covered by each observation."
+      ],
+      [
+        "COUNTY",
+        "Value Representation",
+        "COUNTY reserves a field for county-level geography. It is empty in every row of this extract, so it cannot distinguish observations within the same province or state."
+      ],
+      [
+        "COUNTRY_REGION",
+        "Relational Context",
+        "COUNTRY_REGION identifies the country or region for every record. Where ISO3166_1 is present, the two identifiers correspond one-to-one. COUNTRY_REGION also distinguishes repeated PROVINCE_STATE labels such as 'Amazonas' and 'Unknown' across countries."
+      ],
+      [
+        "PROVINCE_STATE",
+        "Relational Context",
+        "PROVINCE_STATE names an administrative subdivision within COUNTRY_REGION. It is populated in 75.5% of records and can repeat across countries, so the two fields together identify the intended geographic context."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "DUTCH_WEATHER_DATA",
+    "dataset_description": "This high-resolution dataset provides validated hourly meteorological observations from all official Royal Netherlands Meteorological Institute (KNMI) weather stations, covering 1951 to the present with daily updates. While ideal for short-term analysis, this raw data is not corrected for station relocations or environmental changes, making it less suitable for rigorous long-term climate trend studies. Users seeking to analyze multi-decade trends are advised to consult KNMI's homogenized datasets instead.",
+    "labels": [
+      [
+        "STATION_ID",
+        "Relational Context",
+        "STATION_ID links weather observations to a station. Each station identifier corresponds to one combination of LAT, LON and STATIONNAME, even though the same station appears at many observation times."
+      ],
+      [
+        "WSI",
+        "Entity or Attribute Meaning",
+        "WSI is the WIGOS Station Identifier assigned to the observation site. It has the same value as STATION_ID in every row, identifying one of the 25 KNMI stations represented in this extract."
+      ],
+      [
+        "WSI",
+        "Value Representation",
+        "WSI consists of the fixed prefix '0-20000-0-' followed by five digits. All station identifiers follow the pattern '^0-20000-0-\\d{5}$', including any leading zeros in the final group."
+      ],
+      [
+        "TIME",
+        "Temporal Scope",
+        "TIME gives the instant of the weather observation at a station. More than 99.9% of successive observations within a station are one hour apart, establishing the usual sampling interval."
+      ],
+      [
+        "TEMP",
+        "Value Representation",
+        "TEMP records ambient air temperature in degrees Celsius as a floating-point number. Observations range from -15.5 to 34.6, with no infinite values or sentinel values such as -999.0."
+      ],
+      [
+        "CLOUD_COVER",
+        "Value Semantics",
+        "CLOUD_COVER expresses how much of the sky is covered by clouds in eighths, or oktas. Code 0 means clear sky, 8 means overcast and 9 means the sky is obscured. Overcast is the most common observation at 30%."
+      ],
+      [
+        "WEATHER_CODE",
+        "Value Semantics",
+        "WEATHER_CODE records the weather conditions at the observation time. The column contains discrete codes, including 0.0, which occurs as a recorded value and must be distinguished from an empty field."
+      ],
+      [
+        "PROJECTION",
+        "Value Representation",
+        "PROJECTION is the field reserved for the coordinate projection. It is empty in all 607,304 observations, so the extract supplies no projection identifier through this column."
+      ],
+      [
+        "WEATHER_IND",
+        "Value Representation",
+        "WEATHER_IND is an indicator field with no recorded values in this extract. Its name alone does not establish which weather condition it would flag or how that condition would be encoded."
+      ],
+      [
+        "WIND_GUST",
+        "Aggregation and Derivation",
+        "WIND_GUST gives the maximum wind speed during the observation interval. It equals or exceeds the instantaneous WIND_SPEED in 99.8% of records where both measurements are available."
+      ],
+      [
+        "TEMP_MIN_10CM",
+        "Entity or Attribute Meaning",
+        "TEMP_MIN_10CM measures the minimum air temperature 10 cm above the ground. It is at or below TEMP, measured at 1.5 m, in 94.2% of records and shows little correlation with station latitude or elevation."
+      ],
+      [
+        "REL_HUMIDITY",
+        "Value Representation",
+        "REL_HUMIDITY expresses relative humidity as a percentage. Although the values are stored as floating-point numbers, they occur in whole percentage points from 2.0 to 100.0, with more observations toward the high end of the range."
+      ],
+      [
+        "PRECIP_DURATION",
+        "Aggregation and Derivation",
+        "PRECIP_DURATION measures how long precipitation lasted during the hour. Where duration is positive, the recorded amount in PRECIP_HOUR is nonnegative. Fewer than 0.1% of all rows combine a positive duration with a zero amount, which may indicate trace precipitation."
+      ],
+      [
+        "VISIBILITY",
+        "Value Representation",
+        "VISIBILITY encodes horizontal visibility using discrete codes from 0 to 97. The gap between codes 50 and 56 is consistent with the WMO visibility scale, so the numerical code cannot be read directly as a distance in meters."
+      ],
+      [
+        "WIND_SPEED_HOUR",
+        "Aggregation and Derivation",
+        "WIND_SPEED_HOUR gives the average wind speed over the preceding hour. It closely follows the instantaneous WIND_SPEED but has about 0.96 times its variance, consistent with smoothing over the hourly interval."
+      ],
+      [
+        "LAT",
+        "Entity or Attribute Meaning",
+        "LAT gives the station's latitude in decimal degrees north. The observed range from 50.9 to 53.6 places the stations along the north-south extent of the Netherlands."
+      ],
+      [
+        "WEATHER_FLAG_5",
+        "Value Semantics",
+        "WEATHER_FLAG_5 is a binary indicator that usually takes the value 0.0 and occasionally 1.0. The sample shows when the flag is set but does not establish which weather condition it represents."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "HOSPITAL_CLAIMS__REMITS_DATA",
+    "dataset_description": "This dataset delivers comprehensive hospital claims and remittance data from over 500 facilities, primarily large acute care and teaching hospitals across 44 states. With 97 million annual encounters, it specializes in high-complexity areas like oncology and rare diseases, featuring strong linkage to remittance and chargemaster data. Fully HIPAA-compliant and updated weekly, this token-agnostic resource enables detailed analysis of patient journeys and financial outcomes through granular claim and diagnosis records.",
+    "labels": [
+      [
+        "CLAIMID",
+        "Entity or Attribute Meaning",
+        "CLAIMID identifies the claim to which a service line belongs. A claim can have several CHARGEID values, all sharing the same billing period defined by CLAIMSTMFROM and CLAIMSTMTHRU."
+      ],
+      [
+        "CHARGEID",
+        "Entity or Attribute Meaning",
+        "CHARGEID identifies an individual service line within a hospital claim. Each of the 2,535 lines has a distinct identifier, even when several lines share the same CLAIMID."
+      ],
+      [
+        "CLAIMSTMFROM",
+        "Temporal Scope",
+        "CLAIMSTMFROM marks the first day of the claim's billing period. It remains constant across all charge lines that share a CLAIMID, even when their service dates differ."
+      ],
+      [
+        "CLAIMSTMTHRU",
+        "Temporal Scope",
+        "CLAIMSTMTHRU marks the last day covered by the claim. It falls on or after CLAIMSTMFROM, so the two dates can describe a single day or a longer billing period."
+      ],
+      [
+        "CHARGEPROCEDUREDATE",
+        "Temporal Scope",
+        "CHARGEPROCEDUREDATE records the day the provider delivered the service billed on this line. All 532 populated dates fall within the parent claim's billing period from CLAIMSTMFROM through CLAIMSTMTHRU."
+      ],
+      [
+        "CHARGES",
+        "Aggregation and Derivation",
+        "CHARGES gives the total amount billed for a service line, combining the unit price and the quantity in UNITS. Amounts are nonnegative and include 0.0, so a recorded zero is distinct from a missing charge."
+      ],
+      [
+        "UNITS",
+        "Value Representation",
+        "UNITS counts the quantity billed on the service line, such as doses or days of care. The smallest value is 1, and some drug-related lines with J-codes exceed 100 units."
+      ],
+      [
+        "CHARGEREVENUECODE",
+        "Value Semantics",
+        "CHARGEREVENUECODE identifies the hospital cost center using a four-digit UB-04 revenue code, such as '0250' for pharmacy. Leading zeros are part of the code and should be preserved when reading the CSV."
+      ],
+      [
+        "CHARGEPROCEDURECODE",
+        "Value Semantics",
+        "CHARGEPROCEDURECODE identifies a specific procedure with a five-character CPT or HCPCS code. About three quarters of records have no procedure code, even though a broader revenue category may be available."
+      ],
+      [
+        "LINEITEMCONTROLNUMBER",
+        "Relational Context",
+        "LINEITEMCONTROLNUMBER is the source system's reference for a service line. About 70% of populated values follow an identifier-and-sequence pattern and 14% of all rows lack a value. Values can repeat even within a claim, so CHARGEID is the more reliable line identifier."
+      ],
+      [
+        "SITEID",
+        "Relational Context",
+        "SITEID links a claim to the facility or provider location that originated it. Several claims with different CLAIMID values can therefore be grouped under the same site."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "POPULATION_IN_FRANCE_AND_OVERSEAS_IN_2019",
+    "dataset_description": "This dataset provides detailed 2019 population statistics for France and its Overseas Territories at the granular IRIS (neighborhood) level. Published by INSEE, it adheres to the official 'Grand Public' schema, structuring census data not as columns but as row-based metadata entries. It is the authoritative source for demographic analysis, capturing age, sex, and household composition across over 49,000 statistical units.",
+    "labels": [
+      [
+        "COD_VAR",
+        "Relational Context",
+        "COD_VAR groups entries by the variable they describe, including 'IRIS', 'COM' and 'DEP'. Each group shares a LONG_VAR and TYPE_VAR but can have many COD_MOD and LIB_MOD pairs. 'IRIS' alone accounts for over half the rows, while many variable definitions appear only once."
+      ],
+      [
+        "COD_MOD",
+        "Value Semantics",
+        "COD_MOD identifies a category of the variable named by COD_VAR. Five-character codes usually denote communes and nine-character codes usually denote IRIS statistical areas. Codes can include letters, as in the Corsican prefix '2A', and length alone does not determine the administrative level. Continuous variables have no category code."
+      ],
+      [
+        "LIB_MOD",
+        "Entity or Attribute Meaning",
+        "LIB_MOD gives the name associated with COD_MOD. For five-character commune codes, 99.98% of labels omit parentheses. For nine-character IRIS codes, about 67% include a qualifier in parentheses, often the name of the commune."
+      ],
+      [
+        "TYPE_VAR",
+        "Value Representation",
+        "TYPE_VAR specifies how to read the values of the variable identified by COD_VAR. 'CHAR' denotes text, including geographic codes, and 'NUM' denotes numerical quantities such as population counts. Each variable has one declared type."
+      ],
+      [
+        "LIB_VAR_LONG",
+        "Entity or Attribute Meaning",
+        "LIB_VAR_LONG expands a short variable code into a descriptive label, such as 'Code du département'. Only 77 distinct definitions occur across more than 84,000 rows because the same definition applies to many geographic entries."
+      ],
+      [
+        "LONG_VAR",
+        "Value Representation",
+        "LONG_VAR gives the declared character width of the variable's values. Where COD_MOD is present, the code's length matches LONG_VAR, including any leading zeros or letters."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "WORLDWIDE_ADDRESS_DATA",
+    "dataset_description": "This free OpenAddresses dataset enables Snowflake users to seamlessly map geographical coordinates to detailed address components, including street, city, and postal code. Ideal for geospatial analytics, it allows for the enrichment of location datasets by appending postal codes and facilitating accurate geocoding for visualization tools. By providing essential fields such as latitude, longitude, and region, this resource supports robust data merging and precise mapping applications.",
+    "labels": [
+      [
+        "HASH",
+        "Entity or Attribute Meaning",
+        "HASH identifies an address record across the combined country extracts. All 500,000 rows have a distinct, nonempty HASH, whereas the separate ID field follows conventions specific to each source."
+      ],
+      [
+        "HASH",
+        "Value Representation",
+        "HASH consists of 16 lowercase hexadecimal characters. The same pattern, '^[0-9a-f]{16}$', applies in every country represented in the address file."
+      ],
+      [
+        "COUNTRY",
+        "Relational Context",
+        "COUNTRY gives the national context for interpreting STREET and POSTCODE. The codes 'mx', 'pl' and 'ru' distinguish sources with different street naming conventions, postal code formats and patterns of missing values."
+      ],
+      [
+        "ID",
+        "Value Semantics",
+        "ID is an address identifier supplied by the national source. In the Russian records, 'нет номера' and 'отсутствует' indicate that an identifier is missing. Such entries recur, so an ID must be interpreted within its country and cannot serve as a global address key."
+      ],
+      [
+        "NUMBER",
+        "Value Semantics",
+        "NUMBER records the street number where available. In Mexican records, 'SN' stands for 'Sin Número' and denotes an address without a specific street number. It occurs in 30.9% of the extract and only where COUNTRY is 'mx'."
+      ],
+      [
+        "UNIT",
+        "Value Representation",
+        "UNIT reserves space for an address component such as an apartment or suite. All 500,000 rows leave this field empty, so it cannot distinguish units at the same address."
+      ],
+      [
+        "POSTCODE",
+        "Relational Context",
+        "POSTCODE follows conventions that depend on COUNTRY. Mexican records have no postal codes in this extract. Polish codes use the pattern 'XX-XXX', with X denoting a digit, while about 67% of populated Russian codes contain six digits. Some Russian entries contain longer strings or cadastral references."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "IPINFO_IP_ADDRESS_DATA_FOR_PRIVACY_DETECTION_VPN_TOR_RELAY_PROXY_ETC_",
+    "dataset_description": "Trusted by over 100,000 companies, IPinfo's dataset delivers enterprise-grade IP intelligence designed to unmask anonymous traffic from VPNs, proxies, TOR, and hosting providers. Optimized for Snowflake, it utilizes rigorous validation and custom internet-wide scans to identify tens of millions of active masking methods. This high-performance solution enables precise detection of tunneled traffic, ensuring robust security and data accuracy for large-scale applications.",
+    "labels": [
+      [
+        "JOIN_KEY",
+        "Aggregation and Derivation",
+        "JOIN_KEY groups IPv4 ranges by their shared /16 network prefix. For the 970,874 IPv4 rows, applying the mask 0xFFFF0000 to START_IP_INT reproduces the key. In 10,766 blocks, some ranges carry a VPN flag and others do not."
+      ],
+      [
+        "START_IP_INT",
+        "Value Representation",
+        "START_IP_INT represents the first address of a range numerically. IPv4 values are decimal integers, while IPv6 values appear as hexadecimal strings enclosed in double quotes, such as \"240AC...\". The address family determines how to parse the value."
+      ],
+      [
+        "VPN",
+        "Value Semantics",
+        "VPN indicates whether the provider identified the range as a virtual private network endpoint. 'True' records a positive detection, while a blank leaves the status unresolved. Some ranges also carry the HOSTING flag."
+      ],
+      [
+        "SERVICE",
+        "Entity or Attribute Meaning",
+        "SERVICE names the service associated with an IP range, such as 'NordVPN' or 'VPNGate'. A positive VPN flag does not always have a corresponding service name, and a named service can refer to another type of network activity."
+      ],
+      [
+        "START_IP",
+        "Relational Context",
+        "START_IP is the first address included in the range that ends at END_IP. For every IPv4 record with parseable endpoints, START_IP_INT is less than or equal to END_IP_INT. Equal endpoints describe a single address."
+      ],
+      [
+        "TOR",
+        "Value Semantics",
+        "TOR indicates that the provider identified the range as a Tor exit node. Fewer than 0.1% of ranges carry a positive flag, and about 87% of those also have HOSTING set. A blank indicates no recorded Tor designation."
+      ],
+      [
+        "END_IP_INT",
+        "Aggregation and Derivation",
+        "END_IP_INT gives the numerical value of the last address included in a range. For IPv4, subtracting START_IP_INT and adding 1 yields the number of addresses, from a single address (/32) to larger network blocks."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "B2BCONNECT__BUSINESS_FIRMOGRAPHICS_DEMOSAMPLE",
+    "dataset_description": "The B2bConnect™ Free Dataset provides a sample of approximately 2,000 fictitious records designed to demonstrate the structure and depth of Equifax's global commercial data. Covering diverse industries, this testing dataset includes comprehensive fields such as firmographics, risk indicators, corporate linkage, and NAICS/SIC codes. It enables marketers and database managers to evaluate the data's utility for segmentation, targeting, and entity resolution before accessing the full production database of over 185 million business locations.",
+    "labels": [
+      [
+        "ID",
+        "Entity or Attribute Meaning",
+        "ID identifies a business record in the demonstration sample. The integer values, such as 29, 559 and 2, are unique across the 2,000 records, so the ID can serve as the key within this file."
+      ],
+      [
+        "YREST",
+        "Temporal Scope",
+        "YREST gives the year the business was established. The four-digit years in the sample range from 1759 to 2020 and describe the start of the business's operations."
+      ],
+      [
+        "GEOPREC",
+        "Value Semantics",
+        "GEOPREC is a numeric code for the precision of the latitude and longitude assigned to the business. Code 255 occurs in 1,967 of the 2,000 records. The other observed codes are 9 and 5."
+      ],
+      [
+        "SOHO",
+        "Value Semantics",
+        "SOHO indicates whether the listing identifies a small office or home office. The value 'Y' marks this classification, while a blank provides no explicit classification."
+      ],
+      [
+        "BUSSIZE",
+        "Value Semantics",
+        "BUSSIZE assigns the business to a size category. The sample contains the single-letter codes 'S', 'X' and 'L'. The column alone does not give the revenue or employment thresholds for those categories."
+      ],
+      [
+        "LAT",
+        "Value Representation",
+        "LAT gives the latitude of the business location in decimal degrees. Observed values range from about 37.16 to 42.36. The number of decimal places alone does not establish how precisely the address was geocoded."
+      ],
+      [
+        "CMRA",
+        "Entity or Attribute Meaning",
+        "CMRA stands for Commercial Mail Receiving Agency. A 'Y' marks an address associated with a private mailbox service, so the mailing address may differ from the business's physical premises."
+      ],
+      [
+        "PUBLIC",
+        "Value Semantics",
+        "PUBLIC records a code for the company's public or private ownership status. The only populated code in this sample is 2. A missing value does not establish that a company is privately held."
+      ],
+      [
+        "BIZ",
+        "Entity or Attribute Meaning",
+        "BIZ flags a commercial listing in a source that distinguishes business and residential addresses. The value 'Y' occurs in 1,380 of the 2,000 records, with the remaining entries blank."
+      ],
+      [
+        "PRIMSIC",
+        "Value Semantics",
+        "PRIMSIC gives the primary US Standard Industrial Classification code for the business. Most populated codes have four digits, but 59 have only three. PRIMSICDESC supplies the industry name associated with each recorded code."
+      ],
+      [
+        "PRIMNAICSCODE",
+        "Value Semantics",
+        "PRIMNAICSCODE identifies the business's primary industry under the North American Industry Classification System. Values such as '532120' and '624190' use six digits, distinguishing these codes from the four-digit SIC codes."
+      ],
+      [
+        "CORPAMOUNT",
+        "Value Representation",
+        "CORPAMOUNT gives the company's sales or revenue as a nonnegative amount. Values such as 8530000 represent the corporate figure, which can span several orders of magnitude across businesses."
+      ],
+      [
+        "LOCEMPCNT",
+        "Value Representation",
+        "LOCEMPCNT counts employees at the listed location. Values such as 7, 12 and 220 are whole numbers and refer to that site, even when the company also operates elsewhere."
+      ],
+      [
+        "PRIMSICDESC",
+        "Relational Context",
+        "PRIMSICDESC gives the industry name associated with PRIMSIC. Each primary SIC code has a consistent description, as in the description 'TRUCK RENTAL AND LEASING, WITHOUT DRIVERS' for code 7513."
+      ],
+      [
+        "STATE",
+        "Value Semantics",
+        "STATE gives the two-letter US postal abbreviation for the business location. The sample contains 1,999 listings in Massachusetts ('MA') and one in New Hampshire ('NH')."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "DRUG_TARGET_IDENTIFICATION",
+    "dataset_description": "This Target Identification Data Package covers 16,558 drugs and 19,535 targets across 743 therapeutic categories, enriched with ADMET properties to support predictive modeling. Designed for drug discovery, it enables researchers to analyze connections between chemical structures, metabolism, and adverse effects to generate robust hypotheses. By aggregating data on functional groups and drug-drug interactions, this resource facilitates the detailed evaluation of research trends and the assessment of novel targets.",
+    "labels": [
+      [
+        "IDENTIFIER",
+        "Entity or Attribute Meaning",
+        "IDENTIFIER is the ClinicalTrials.gov registration number, also known as the NCT number. Each trial entry in this extract has a distinct identifier that can be used to locate its registry record."
+      ],
+      [
+        "IDENTIFIER",
+        "Value Representation",
+        "IDENTIFIER starts with the letters 'NCT' followed by exactly eight digits. The pattern '^NCT\\d{8}$' preserves the full width of the numeric portion, including leading zeros."
+      ],
+      [
+        "EXPANDED_ACCESS",
+        "Value Semantics",
+        "EXPANDED_ACCESS indicates whether the registry entry reports expanded access to an investigational drug. The field takes 'True' or 'False', with 'True' accounting for more than 80% of entries in this extract."
+      ],
+      [
+        "END_DATE_KIND",
+        "Value Semantics",
+        "END_DATE_KIND indicates whether END_DATE is an 'actual' or 'anticipated' date. A missing qualifier often accompanies a missing date, but trial NCT00069251 has a date without a qualifier."
+      ],
+      [
+        "STATUS",
+        "Value Semantics",
+        "STATUS describes the trial's stage in the registry. 'completed' is the most frequent value. Other states include 'recruiting', 'active_not_recruiting', 'terminated', 'withdrawn' and 'unknown_status'."
+      ],
+      [
+        "WHY_STOPPED_CATEGORY_ID",
+        "Relational Context",
+        "WHY_STOPPED_CATEGORY_ID groups the reasons recorded in WHY_STOPPED. The code appears only for trials whose STATUS is 'terminated', 'withdrawn' or 'suspended'. For example, code 1.0 occurs with the explanation 'Sponsor decision'."
+      ],
+      [
+        "START_DATE",
+        "Temporal Scope",
+        "START_DATE records the day the trial began. In all 173,430 entries with both dates available, the start date falls on or before END_DATE."
+      ],
+      [
+        "_FIVETRAN_DELETED",
+        "Value Semantics",
+        "_FIVETRAN_DELETED indicates whether the source record has been marked for deletion during synchronization. Every entry in this snapshot is 'False', including entries for trials that have already ended."
+      ],
+      [
+        "PURPOSE",
+        "Value Semantics",
+        "PURPOSE gives the trial's primary objective. 'treatment' occurs most often, alongside categories such as 'prevention', 'diagnostic', 'basic_science', 'supportive_care' and 'health_services_research'."
+      ],
+      [
+        "_FIVETRAN_SYNCED",
+        "Temporal Scope",
+        "_FIVETRAN_SYNCED records when the ingestion process synchronized the row. The timestamp includes a time zone offset, and many records share nearby times, as in the batch beginning around 2024-08-09 01:40:27."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "US_NEW_INDUSTRIAL_DEVELOPMENTS",
+    "dataset_description": "This dataset offers a detailed, daily-updated inventory of US industrial real estate, tracking planned, under-construction, and completed projects such as warehouses, logistics hubs, and data centers. Sourced from planning filings, satellite imagery, and proprietary models, it provides granular insights into development timelines, building footprints, and ownership. Ideally suited for strategic planning, it allows users to monitor supply chain expansion and analyze regional growth trends across key logistics corridors.",
+    "labels": [
+      [
+        "ATERIO_INDUSTRIAL_PROJECT_UID",
+        "Entity or Attribute Meaning",
+        "ATERIO_INDUSTRIAL_PROJECT_UID identifies an industrial development project with a 36-character UUID. The 254 distinct identifiers include 181 version 1 UUIDs and 73 version 4 UUIDs."
+      ],
+      [
+        "PCT_CONSTRUCTION_STATUS",
+        "Value Representation",
+        "PCT_CONSTRUCTION_STATUS expresses the share of construction completed as a fraction from 0.0 to 1.0. A value of 0.0 marks the preconstruction stage, while values such as 0.05, 0.1 and 1.0 correspond to progress milestones."
+      ],
+      [
+        "PROJECT_COST",
+        "Value Semantics",
+        "PROJECT_COST gives estimated capital expenditure in US dollars. The populated values are whole-dollar amounts and describe project budgets, which can differ from actual expenditure."
+      ],
+      [
+        "NOTES",
+        "Value Representation",
+        "NOTES contains free text about developments at the project site. In 177 of the 254 records, a date in YYYY-MM-DD format and two or three uppercase initials appear together in square brackets at the start of the note."
+      ],
+      [
+        "PROJECT_STAGE",
+        "Value Semantics",
+        "PROJECT_STAGE indicates how far the development has progressed, with values such as 'Announcement', 'Construction' and 'Active'. Of the 85 records at the 'Construction' stage, 74 include a PROJECT_CONSTRUCTION_START_DATE."
+      ],
+      [
+        "TOT_FACILITY_SPACE_SQFT",
+        "Value Semantics",
+        "TOT_FACILITY_SPACE_SQFT gives the facility's total floor area in square feet. A few projects exceed one million square feet. Area is often missing at the announcement stage, when the specifications may still be open."
+      ],
+      [
+        "COMPANIES_INVOLVED",
+        "Aggregation and Derivation",
+        "COMPANIES_INVOLVED combines the names of other organizations associated with the project in a comma-separated list. COMPANY_NAME identifies the principal company, while this field can name several additional participants."
+      ],
+      [
+        "PROJECT_LIKELIHOOD_EXECUTION",
+        "Value Semantics",
+        "PROJECT_LIKELIHOOD_EXECUTION ranks the likelihood that a project will proceed as 'Low', 'Medium' or 'High'. Of the 92 projects rated 'High', 85 have an entry in PROJECT_PERMIT_URL or LATEST_SATELLITE_PICTURE_DATE."
+      ],
+      [
+        "UPDATED_AT",
+        "Temporal Scope",
+        "UPDATED_AT indicates when the dataset was refreshed. All 254 projects share the date '2025-12-18', whereas RECORD_UPDATED_DATE varies across individual projects."
+      ],
+      [
+        "COMPANY_TICKER_NAME",
+        "Entity or Attribute Meaning",
+        "COMPANY_TICKER_NAME gives the stock ticker of a publicly traded company associated with the project. Values such as 'AAPL' and 'LLY' provide a link to market data, while many projects have no recorded ticker."
+      ],
+      [
+        "JOB_CREATION_COUNT",
+        "Value Representation",
+        "JOB_CREATION_COUNT estimates how many jobs the development will create. The field stores counts as floating-point values, often rounded to tens or hundreds, consistent with employment forecasts."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "WEATHER_SOURCE_LLC_FROSTBYTE",
+    "dataset_description": "Designed for the Snowflake \"Tasty Bytes\" Quickstart, this dataset from Weather Source offers real-time and historical weather data across 30 major global cities, including New York, London, and Tokyo. Covering postal codes within 20 miles of city centers in 15 countries, it enables users to analyze weather impacts on food truck operations and supply chains. This OnPoint data empowers businesses to generate actionable insights into foot traffic, sales, and logistics performance.",
+    "labels": [
+      [
+        "POSTAL_CODE",
+        "Value Representation",
+        "POSTAL_CODE identifies the area covered by a forecast. Its format depends on COUNTRY, with patterns such as 'A1A 1A1' in Canada, 'SE17 3JB' in the United Kingdom, '00000-000' in Brazil and five digits in Spain."
+      ],
+      [
+        "DOY_STD",
+        "Aggregation and Derivation",
+        "DOY_STD is the position of DATE_VALID_STD within the calendar year. January 1 is day 1 and the last day of a leap year is day 366. For example, '2026-02-04' corresponds to day 35."
+      ],
+      [
+        "MIN_TEMPERATURE_AIR_2M_F",
+        "Relational Context",
+        "MIN_TEMPERATURE_AIR_2M_F gives the daily minimum air temperature in degrees Fahrenheit at 2 meters above ground. Where all three temperatures are available, the average lies between the minimum and maximum, inclusive."
+      ],
+      [
+        "TIME_INIT_UTC",
+        "Temporal Scope",
+        "TIME_INIT_UTC identifies when the model run that produced the forecast began. The extract records '2026-01-21' for every row, while DATE_VALID_STD varies with the day being forecast."
+      ],
+      [
+        "MIN_HUMIDITY_SPECIFIC_2M_GPKG",
+        "Value Representation",
+        "MIN_HUMIDITY_SPECIFIC_2M_GPKG gives the minimum specific humidity at 2 meters above ground in grams of water vapor per kilogram of moist air. The suffix 'GPKG' identifies a mass ratio, distinct from relative humidity expressed as a percentage."
+      ],
+      [
+        "COUNTRY",
+        "Value Semantics",
+        "COUNTRY identifies the country of the forecast location with a two-letter ISO 3166-1 code. The extract contains 'GB' for the United Kingdom, 'CA' for Canada, 'BR' for Brazil and 23 records marked 'ES' for Spain. The country determines how to read POSTAL_CODE."
+      ],
+      [
+        "PROBABILITY_OF_PRECIPITATION_PCT",
+        "Value Semantics",
+        "PROBABILITY_OF_PRECIPITATION_PCT gives the chance of precipitation for the forecast period as a whole percentage from 0 to 100. Values such as 6, 27, 82 and 96 express the probability for a particular forecast location and date."
+      ],
+      [
+        "TOT_SNOWFALL_IN",
+        "Value Semantics",
+        "TOT_SNOWFALL_IN gives the total forecast snowfall in inches. About 92.3% of populated observations record zero snowfall. An empty field indicates that the forecast amount is unavailable."
+      ],
+      [
+        "MIN_PRESSURE_MEAN_SEA_LEVEL_MB",
+        "Aggregation and Derivation",
+        "MIN_PRESSURE_MEAN_SEA_LEVEL_MB is the minimum atmospheric pressure adjusted to mean sea level, in millibars. Where both measurements are available, it equals or exceeds MIN_PRESSURE_2M_MB, the corresponding minimum near the surface."
+      ],
+      [
+        "AVG_WIND_DIRECTION_10M_DEG",
+        "Value Representation",
+        "AVG_WIND_DIRECTION_10M_DEG gives average wind direction at 10 meters above ground in whole degrees. The recorded values range from 1 to 360. On this circular scale, 360 degrees denotes north and is equivalent to 0 degrees."
+      ],
+      [
+        "DATE_VALID_STD",
+        "Temporal Scope",
+        "DATE_VALID_STD gives the calendar date for which the forecast applies. The difference in days between this date and TIME_INIT_UTC gives the forecast lead time."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "LIGHTCAST__JOB_POSTINGS_GLOBAL",
+    "dataset_description": "This dataset tracks global workforce trends by capturing over 400,000 new job postings daily across 41 countries from diverse job boards and career sites. Providing both real-time and historical insights, it enables granular analysis of skill demand, hiring activity, and posting durations. With detailed records on specific skills and taxonomies, this resource empowers policy makers and talent strategists to navigate and analyze the dynamic global labor market with precision.",
+    "labels": [
+      [
+        "SALARY_AVERAGE",
+        "Aggregation and Derivation",
+        "SALARY_AVERAGE gives the midpoint of the annual salary range in US dollars. Among the 6,358 postings with a 40-character hexadecimal ID and all three salary fields, 4,899 report the exact midpoint of SALARY_FROM and SALARY_TO and 1,459 round it up by half a dollar."
+      ],
+      [
+        "LOCATION",
+        "Value Representation",
+        "LOCATION stores the job's coordinates as a JSON object with separate 'lat' and 'lon' fields. All 6,938 populated locations among postings with a 40-character hexadecimal ID contain both fields."
+      ],
+      [
+        "ID",
+        "Entity or Attribute Meaning",
+        "ID identifies a job posting with a 40-character lowercase hexadecimal string. The 6,939 values that match '^[0-9a-f]{40}$' are distinct. Another 110 rows fall outside that format and require inspection before using ID as a key."
+      ],
+      [
+        "SALARY_FROM",
+        "Aggregation and Derivation",
+        "SALARY_FROM gives the lower end of the annual salary range in US dollars. ORIGINAL_SALARY_FROM holds the annualized amount in ORIGINAL_CURRENCY. For all 212 hourly postings with a valid ID and a USD rate, these columns agree because the original amount is already annualized."
+      ],
+      [
+        "SKILLS",
+        "Relational Context",
+        "SKILLS lists the identifiers of the skills required for the job in a JSON array. Each identifier, such as a code beginning with 'KS120', corresponds to the entry at the same position in SKILLS_NAME."
+      ],
+      [
+        "BODY",
+        "Value Representation",
+        "BODY contains the text of the job advertisement. HTML elements such as '<ul>', '<li>' and '<p>' can mark lists and paragraphs, so converting the field to plain text requires handling the markup."
+      ],
+      [
+        "LOT_V6_OCCUPATION_NAME",
+        "Relational Context",
+        "LOT_V6_OCCUPATION_NAME gives the occupation assigned under version 6 of the taxonomy. For example, 25 postings with a 40-character hexadecimal ID list 'Web Developer' in this field and 'Software Developer / Engineer' in LOT_OCCUPATION_NAME."
+      ],
+      [
+        "ORIGINAL_SALARY_FROM",
+        "Aggregation and Derivation",
+        "ORIGINAL_SALARY_FROM gives the annualized lower salary bound in ORIGINAL_CURRENCY. ORIGINAL_PAY_PERIOD describes the advertised interval, so a posting marked 'month' retains that label even though the salary field expresses an annual amount."
+      ],
+      [
+        "LAST_UPDATED_TIMESTAMP",
+        "Temporal Scope",
+        "LAST_UPDATED_TIMESTAMP records when the posting record was last modified. The timestamp includes a time zone offset and can be later than POSTED, the date the vacancy first appeared."
+      ],
+      [
+        "EXPIRED",
+        "Temporal Scope",
+        "EXPIRED records when the vacancy closed or the advertisement was removed. For postings with a 40-character hexadecimal ID and both dates present, EXPIRED falls on or after POSTED. The interval between these dates gives the posting's duration."
+      ]
+    ]
+  },
+  {
+    "dataset_name": "CANADA_STATCAN_ATTRIBUTES",
+    "dataset_description": "This table describes Statistics Canada time series, including consumer prices, gross domestic product, labor market indicators and household income. Each row identifies a series and records its reporting frequency, unit, source report and applicable classifications, along with flags for seasonal adjustment, trend-cycle estimation and discontinuation.",
+    "labels": [
+      [
+        "VARIABLE",
+        "Entity or Attribute Meaning",
+        "VARIABLE identifies a Statistics Canada time series. Each of the 6,059 definitions has a distinct identifier that can link the metadata in this table to observations in an associated series table."
+      ],
+      [
+        "VARIABLE",
+        "Aggregation and Derivation",
+        "VARIABLE derives from VARIABLE_NAME by replacing spaces with underscores. This substitution alone reproduces 5,316 of the 6,059 identifiers. Some names retain punctuation such as colons and commas, while others omit punctuation or symbols such as the equals sign."
+      ],
+      [
+        "VARIABLE_NAME",
+        "Entity or Attribute Meaning",
+        "VARIABLE_NAME describes the statistic in terms of its subject, population or industry and measurement basis. For example, a GDP series can specify 'Motor vehicle wholesalers' as the industry and 'Chained 2017 CAD' as the valuation basis."
+      ],
+      [
+        "SEASONALLY_ADJUSTED",
+        "Aggregation and Derivation",
+        "SEASONALLY_ADJUSTED indicates whether the series has been adjusted for recurring seasonal effects. 'True' identifies adjusted observations and 'False' identifies observations that retain seasonal variation."
+      ],
+      [
+        "FREQUENCY",
+        "Temporal Scope",
+        "FREQUENCY gives the interval between observations in the associated series. Values include 'Weekly', 'Monthly', 'Quarterly', 'Annual' and 'Quinquennial', the last of which specifies one observation every five years."
+      ],
+      [
+        "UNIT",
+        "Value Representation",
+        "UNIT identifies the measurement scale and, where applicable, the reference year. Values include an index base such as '2002=100', monetary measures such as 'Chained 2017 CAD' and '2023 Constant CAD', and counts such as 'Number' and 'Persons'."
+      ],
+      [
+        "NAICS",
+        "Relational Context",
+        "NAICS links a series to an industry in the North American Industry Classification System. The field applies to industry-specific measures such as GDP and employment and can be empty for aggregate indices such as the Consumer Price Index."
+      ],
+      [
+        "REPORT",
+        "Relational Context",
+        "REPORT groups individual series under the statistical program or publication that supplies them. A report such as 'Gross Domestic Product' or 'Consumer Price Index' can contain many series with distinct VARIABLE identifiers."
+      ],
+      [
+        "DISCONTINUED",
+        "Temporal Scope",
+        "DISCONTINUED records whether publication of the series has ended. 'True' means that no further updates are expected, while 'False' indicates an ongoing series at the time of the extract."
+      ],
+      [
+        "TREND_CYCLE",
+        "Value Semantics",
+        "TREND_CYCLE indicates whether the series reports a smoothed estimate of the underlying movement over time. All 22 series marked 'True' also have SEASONALLY_ADJUSTED set to 'True'."
+      ]
+    ]
+  }
+]

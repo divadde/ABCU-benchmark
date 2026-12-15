@@ -1,0 +1,118 @@
+{
+  "mutagenesis": {
+    "ctu_database": "mutagenesis",
+    "tables": {
+      "atom": {
+        "n_rows": 1000,
+        "csv_sha256": "a634ce711cccc9ba4018ce5875afe96359d07bbcbb5aa0db581f837bc75bf16f"
+      },
+      "bond": {
+        "n_rows": 1000,
+        "csv_sha256": "fef9cda77f85859ebb1c44e7e2b5c323f74b6837d2c854a93360d58e13d75d57"
+      },
+      "molecule": {
+        "n_rows": 188,
+        "csv_sha256": "b4dba69174d5fee5478cc2cef4bc36c03936c4c3ff8b87e780e55796d6d04af0"
+      }
+    }
+  },
+  "financial": {
+    "ctu_database": "financial",
+    "tables": {
+      "account": {
+        "n_rows": 4500,
+        "csv_sha256": "8e4ca52fbfaea2cb9331b70eda2f76bfaed552e720a8e6a15faa2edf7014d4c1"
+      },
+      "card": {
+        "n_rows": 892,
+        "csv_sha256": "a23be6af40151e5fd82b845fc669ffff965d1722d416efbf263724b1db85b301"
+      },
+      "client": {
+        "n_rows": 5369,
+        "csv_sha256": "d542c804d5c2687fdcbbb48d847a8b5825909356fa2c5a7a7dd2be09643c9b7f"
+      },
+      "disp": {
+        "n_rows": 5369,
+        "csv_sha256": "19353276ccd26d87f096497cb0c98786f753c885fe2cfb547b954db4ceff29f6"
+      },
+      "district": {
+        "n_rows": 77,
+        "csv_sha256": "457b135a8bde76df2bbed2b4f178edce51d1cc5effc4f183cfa6be65b3060bd2"
+      },
+      "loan": {
+        "n_rows": 682,
+        "csv_sha256": "ac1b6d8773d4019f734c6e9e86f72eb976785aa2eb0d3c29c48efb8e42b5c9d6"
+      },
+      "order": {
+        "n_rows": 6471,
+        "csv_sha256": "736e3b2481aede1e8108d4cdcb81ef3e16e7543f19924e9879e4f86136f20a02"
+      },
+      "trans": {
+        "n_rows": 1056320,
+        "csv_sha256": "3af8e45b2ee42a160369976e8af75e0ab3c0f02c4f12d8c706998cce0663e993"
+      }
+    }
+  },
+  "imdb": {
+    "ctu_database": "imdb_ijs",
+    "tables": {
+      "actors": {
+        "n_rows": 817718,
+        "csv_sha256": "9ccfc40d8d738954f0918efc46065bf64b0798dbc29dc1998ab7c7dbb06cea95"
+      },
+      "directors": {
+        "n_rows": 86880,
+        "csv_sha256": "1fc04404b142602ddcd72f3646d8e8b9b023b41c667fefa17fdbb9802af5b7a9"
+      },
+      "directors_genres": {
+        "n_rows": 156562,
+        "csv_sha256": "bc182719b634c800c9e2acaa2dfdae9eafdc49dd41961cb5804d1a32a84ba434"
+      },
+      "movies": {
+        "n_rows": 388269,
+        "csv_sha256": "9628eb647a490bcbcb51d52b6969edd54fe08dc444752cecf184aa20f1870f1e"
+      },
+      "movies_directors": {
+        "n_rows": 371180,
+        "csv_sha256": "c6d81ee8fe6c9d597bbe3d115010b2205b562f772cbb12b214d03502f93de9a0"
+      },
+      "movies_genres": {
+        "n_rows": 395119,
+        "csv_sha256": "3c71d8526b18ca7d62b4236c282a8c26a86fae397bfe82ddcfe25d6e503938db"
+      },
+      "roles": {
+        "n_rows": 3431966,
+        "csv_sha256": "7c034d9cff00d137da5936ba748637e8df4f878c8ba396a026b8626574616fc6"
+      }
+    }
+  },
+  "carcinogenesis": {
+    "ctu_database": "Carcinogenesis",
+    "tables": {
+      "atom": {
+        "n_rows": 9064,
+        "csv_sha256": "37cd9ac01cc9079b999cfaf94a6fcdd40db6746fe30dd914de5e27c7e9b0765f"
+      },
+      "canc": {
+        "n_rows": 329,
+        "csv_sha256": "367a3360cd5d57c27217d49bceb6fe84dc11e61a08a7d2e2dd13462e7cf3c0fa"
+      },
+      "sbond_1": {
+        "n_rows": 13562,
+        "csv_sha256": "62fe62d4f26d94f19600ad836d8c0d786d3460be1bdaf473390b892bf2e3ef41"
+      },
+      "sbond_2": {
+        "n_rows": 926,
+        "csv_sha256": "0eb7971242d3e073379e2b9a375445a0885ed08d194d0876f1b1694a3a8ffead"
+      },
+      "sbond_3": {
+        "n_rows": 12,
+        "csv_sha256": "00191c3efacb1e8ece2e60ca20480bb79fe54061d6425d8b438fccb1ac876804"
+      },
+      "sbond_7": {
+        "n_rows": 4134,
+        "csv_sha256": "378cf32b39995e1358220b3cdab32e18224a35da352be7d9567e52e4b28c0dda"
+      }
+    }
+  }
+}

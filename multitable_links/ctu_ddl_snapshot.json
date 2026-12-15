@@ -1,0 +1,855 @@
+{
+  "schemas": {
+    "mutagenesis": {
+      "database": "mutagenesis",
+      "foreign_keys": [
+        {
+          "table": "atom",
+          "column": "molecule_id",
+          "ref_table": "molecule",
+          "ref_column": "molecule_id",
+          "constraint": "FK_molecule_atom"
+        },
+        {
+          "table": "bond",
+          "column": "atom1_id",
+          "ref_table": "atom",
+          "ref_column": "atom_id",
+          "constraint": "FK_atom1_bond"
+        },
+        {
+          "table": "bond",
+          "column": "atom2_id",
+          "ref_table": "atom",
+          "ref_column": "atom_id",
+          "constraint": "FK_atom2_bond"
+        }
+      ],
+      "columns": {
+        "atom": [
+          {
+            "column": "atom_id",
+            "key": "PRI",
+            "type": "char"
+          },
+          {
+            "column": "molecule_id",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "element",
+            "key": "",
+            "type": "char"
+          },
+          {
+            "column": "type",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "charge",
+            "key": "",
+            "type": "double"
+          }
+        ],
+        "bond": [
+          {
+            "column": "atom1_id",
+            "key": "PRI",
+            "type": "char"
+          },
+          {
+            "column": "atom2_id",
+            "key": "PRI",
+            "type": "char"
+          },
+          {
+            "column": "type",
+            "key": "",
+            "type": "int"
+          }
+        ],
+        "molecule": [
+          {
+            "column": "molecule_id",
+            "key": "PRI",
+            "type": "char"
+          },
+          {
+            "column": "ind1",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "inda",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "logp",
+            "key": "",
+            "type": "float"
+          },
+          {
+            "column": "lumo",
+            "key": "",
+            "type": "double"
+          },
+          {
+            "column": "mutagenic",
+            "key": "",
+            "type": "char"
+          }
+        ]
+      }
+    },
+    "financial": {
+      "database": "financial",
+      "foreign_keys": [
+        {
+          "table": "account",
+          "column": "district_id",
+          "ref_table": "district",
+          "ref_column": "district_id",
+          "constraint": "account_ibfk_1"
+        },
+        {
+          "table": "card",
+          "column": "disp_id",
+          "ref_table": "disp",
+          "ref_column": "disp_id",
+          "constraint": "card_ibfk_1"
+        },
+        {
+          "table": "client",
+          "column": "district_id",
+          "ref_table": "district",
+          "ref_column": "district_id",
+          "constraint": "client_ibfk_1"
+        },
+        {
+          "table": "disp",
+          "column": "account_id",
+          "ref_table": "account",
+          "ref_column": "account_id",
+          "constraint": "disp_ibfk_1"
+        },
+        {
+          "table": "disp",
+          "column": "client_id",
+          "ref_table": "client",
+          "ref_column": "client_id",
+          "constraint": "disp_ibfk_2"
+        },
+        {
+          "table": "loan",
+          "column": "account_id",
+          "ref_table": "account",
+          "ref_column": "account_id",
+          "constraint": "loan_ibfk_1"
+        },
+        {
+          "table": "order",
+          "column": "account_id",
+          "ref_table": "account",
+          "ref_column": "account_id",
+          "constraint": "order_ibfk_1"
+        },
+        {
+          "table": "trans",
+          "column": "account_id",
+          "ref_table": "account",
+          "ref_column": "account_id",
+          "constraint": "trans_ibfk_1"
+        }
+      ],
+      "columns": {
+        "account": [
+          {
+            "column": "account_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "district_id",
+            "key": "MUL",
+            "type": "int"
+          },
+          {
+            "column": "frequency",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "date",
+            "key": "",
+            "type": "date"
+          }
+        ],
+        "card": [
+          {
+            "column": "card_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "disp_id",
+            "key": "MUL",
+            "type": "int"
+          },
+          {
+            "column": "type",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "issued",
+            "key": "",
+            "type": "date"
+          }
+        ],
+        "client": [
+          {
+            "column": "client_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "gender",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "birth_date",
+            "key": "",
+            "type": "date"
+          },
+          {
+            "column": "district_id",
+            "key": "MUL",
+            "type": "int"
+          }
+        ],
+        "disp": [
+          {
+            "column": "disp_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "client_id",
+            "key": "MUL",
+            "type": "int"
+          },
+          {
+            "column": "account_id",
+            "key": "MUL",
+            "type": "int"
+          },
+          {
+            "column": "type",
+            "key": "",
+            "type": "varchar"
+          }
+        ],
+        "district": [
+          {
+            "column": "district_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "A2",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "A3",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "A4",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "A5",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "A6",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "A7",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "A8",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "A9",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "A10",
+            "key": "",
+            "type": "decimal"
+          },
+          {
+            "column": "A11",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "A12",
+            "key": "",
+            "type": "decimal"
+          },
+          {
+            "column": "A13",
+            "key": "",
+            "type": "decimal"
+          },
+          {
+            "column": "A14",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "A15",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "A16",
+            "key": "",
+            "type": "int"
+          }
+        ],
+        "loan": [
+          {
+            "column": "loan_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "account_id",
+            "key": "MUL",
+            "type": "int"
+          },
+          {
+            "column": "date",
+            "key": "",
+            "type": "date"
+          },
+          {
+            "column": "amount",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "duration",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "payments",
+            "key": "",
+            "type": "decimal"
+          },
+          {
+            "column": "status",
+            "key": "",
+            "type": "varchar"
+          }
+        ],
+        "order": [
+          {
+            "column": "order_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "account_id",
+            "key": "MUL",
+            "type": "int"
+          },
+          {
+            "column": "bank_to",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "account_to",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "amount",
+            "key": "",
+            "type": "decimal"
+          },
+          {
+            "column": "k_symbol",
+            "key": "",
+            "type": "varchar"
+          }
+        ],
+        "trans": [
+          {
+            "column": "trans_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "account_id",
+            "key": "MUL",
+            "type": "int"
+          },
+          {
+            "column": "date",
+            "key": "",
+            "type": "date"
+          },
+          {
+            "column": "type",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "operation",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "amount",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "balance",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "k_symbol",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "bank",
+            "key": "",
+            "type": "varchar"
+          },
+          {
+            "column": "account",
+            "key": "",
+            "type": "int"
+          }
+        ]
+      }
+    },
+    "imdb": {
+      "database": "imdb_ijs",
+      "foreign_keys": [
+        {
+          "table": "directors_genres",
+          "column": "director_id",
+          "ref_table": "directors",
+          "ref_column": "id",
+          "constraint": "directors_genres_ibfk_1"
+        },
+        {
+          "table": "movies_directors",
+          "column": "director_id",
+          "ref_table": "directors",
+          "ref_column": "id",
+          "constraint": "movies_directors_ibfk_1"
+        },
+        {
+          "table": "movies_directors",
+          "column": "movie_id",
+          "ref_table": "movies",
+          "ref_column": "id",
+          "constraint": "movies_directors_ibfk_2"
+        },
+        {
+          "table": "movies_genres",
+          "column": "movie_id",
+          "ref_table": "movies",
+          "ref_column": "id",
+          "constraint": "movies_genres_ibfk_1"
+        },
+        {
+          "table": "roles",
+          "column": "actor_id",
+          "ref_table": "actors",
+          "ref_column": "id",
+          "constraint": "roles_ibfk_1"
+        },
+        {
+          "table": "roles",
+          "column": "movie_id",
+          "ref_table": "movies",
+          "ref_column": "id",
+          "constraint": "roles_ibfk_2"
+        }
+      ],
+      "columns": {
+        "actors": [
+          {
+            "column": "id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "first_name",
+            "key": "MUL",
+            "type": "varchar"
+          },
+          {
+            "column": "last_name",
+            "key": "MUL",
+            "type": "varchar"
+          },
+          {
+            "column": "gender",
+            "key": "",
+            "type": "char"
+          }
+        ],
+        "directors": [
+          {
+            "column": "id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "first_name",
+            "key": "MUL",
+            "type": "varchar"
+          },
+          {
+            "column": "last_name",
+            "key": "MUL",
+            "type": "varchar"
+          }
+        ],
+        "directors_genres": [
+          {
+            "column": "director_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "genre",
+            "key": "PRI",
+            "type": "varchar"
+          },
+          {
+            "column": "prob",
+            "key": "",
+            "type": "float"
+          }
+        ],
+        "movies": [
+          {
+            "column": "id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "name",
+            "key": "MUL",
+            "type": "varchar"
+          },
+          {
+            "column": "year",
+            "key": "",
+            "type": "int"
+          },
+          {
+            "column": "rank",
+            "key": "",
+            "type": "float"
+          }
+        ],
+        "movies_directors": [
+          {
+            "column": "director_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "movie_id",
+            "key": "PRI",
+            "type": "int"
+          }
+        ],
+        "movies_genres": [
+          {
+            "column": "movie_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "genre",
+            "key": "PRI",
+            "type": "varchar"
+          }
+        ],
+        "roles": [
+          {
+            "column": "actor_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "movie_id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "role",
+            "key": "PRI",
+            "type": "varchar"
+          }
+        ]
+      }
+    },
+    "carcinogenesis": {
+      "database": "Carcinogenesis",
+      "foreign_keys": [
+        {
+          "table": "atom",
+          "column": "drug",
+          "ref_table": "canc",
+          "ref_column": "drug_id",
+          "constraint": "atom_ibfk_1"
+        },
+        {
+          "table": "sbond_1",
+          "column": "drug",
+          "ref_table": "canc",
+          "ref_column": "drug_id",
+          "constraint": "sbond_1_ibfk_1"
+        },
+        {
+          "table": "sbond_1",
+          "column": "atomid",
+          "ref_table": "atom",
+          "ref_column": "atomid",
+          "constraint": "sbond_1_ibfk_2"
+        },
+        {
+          "table": "sbond_1",
+          "column": "atomid_2",
+          "ref_table": "atom",
+          "ref_column": "atomid",
+          "constraint": "sbond_1_ibfk_3"
+        },
+        {
+          "table": "sbond_2",
+          "column": "drug",
+          "ref_table": "canc",
+          "ref_column": "drug_id",
+          "constraint": "sbond_2_ibfk_1"
+        },
+        {
+          "table": "sbond_2",
+          "column": "atomid",
+          "ref_table": "atom",
+          "ref_column": "atomid",
+          "constraint": "sbond_2_ibfk_2"
+        },
+        {
+          "table": "sbond_2",
+          "column": "atomid_2",
+          "ref_table": "atom",
+          "ref_column": "atomid",
+          "constraint": "sbond_2_ibfk_3"
+        },
+        {
+          "table": "sbond_3",
+          "column": "drug",
+          "ref_table": "canc",
+          "ref_column": "drug_id",
+          "constraint": "sbond_3_ibfk_1"
+        },
+        {
+          "table": "sbond_3",
+          "column": "atomid",
+          "ref_table": "atom",
+          "ref_column": "atomid",
+          "constraint": "sbond_3_ibfk_2"
+        },
+        {
+          "table": "sbond_3",
+          "column": "atomid_2",
+          "ref_table": "atom",
+          "ref_column": "atomid",
+          "constraint": "sbond_3_ibfk_3"
+        },
+        {
+          "table": "sbond_7",
+          "column": "drug",
+          "ref_table": "canc",
+          "ref_column": "drug_id",
+          "constraint": "sbond_7_ibfk_1"
+        },
+        {
+          "table": "sbond_7",
+          "column": "atomid",
+          "ref_table": "atom",
+          "ref_column": "atomid",
+          "constraint": "sbond_7_ibfk_2"
+        },
+        {
+          "table": "sbond_7",
+          "column": "atomid_2",
+          "ref_table": "atom",
+          "ref_column": "atomid",
+          "constraint": "sbond_7_ibfk_3"
+        }
+      ],
+      "columns": {
+        "atom": [
+          {
+            "column": "atomid",
+            "key": "PRI",
+            "type": "char"
+          },
+          {
+            "column": "drug",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "atomtype",
+            "key": "",
+            "type": "char"
+          },
+          {
+            "column": "charge",
+            "key": "",
+            "type": "char"
+          },
+          {
+            "column": "name",
+            "key": "",
+            "type": "char"
+          }
+        ],
+        "canc": [
+          {
+            "column": "drug_id",
+            "key": "PRI",
+            "type": "char"
+          },
+          {
+            "column": "class",
+            "key": "",
+            "type": "char"
+          }
+        ],
+        "sbond_1": [
+          {
+            "column": "id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "drug",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "atomid",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "atomid_2",
+            "key": "MUL",
+            "type": "char"
+          }
+        ],
+        "sbond_2": [
+          {
+            "column": "id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "drug",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "atomid",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "atomid_2",
+            "key": "MUL",
+            "type": "char"
+          }
+        ],
+        "sbond_3": [
+          {
+            "column": "id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "drug",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "atomid",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "atomid_2",
+            "key": "MUL",
+            "type": "char"
+          }
+        ],
+        "sbond_7": [
+          {
+            "column": "id",
+            "key": "PRI",
+            "type": "int"
+          },
+          {
+            "column": "drug",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "atomid",
+            "key": "MUL",
+            "type": "char"
+          },
+          {
+            "column": "atomid_2",
+            "key": "MUL",
+            "type": "char"
+          }
+        ]
+      }
+    }
+  }
+}
